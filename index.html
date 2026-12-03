@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <!-- Basic character / viewport setup (keep these first for performance) -->
+  <meta charset="UTF-8" />
+
+<!--
+  ============================================================================
+  Nexire Technologies — official website
+  ----------------------------------------------------------------------------
+  Built with plain HTML + CSS + JavaScript (no frameworks).
+  File map of this folder:
+     index.html                  -> this page
+     privacy.html                -> privacy policy (linked from the form + footer)
+     style.css                   -> all styling (colours are set at the top)
+     script.js                   -> mobile menu, scroll effects, enquiry form
+     404.html                    -> custom "page not found" page
+     site.webmanifest            -> icon / add-to-home-screen metadata
+     render.yaml                 -> security headers + long-lived asset caching (Render)
+     robots.txt                  -> search engine crawl rules
+     sitemap.xml                 -> list of pages for Google
+     favicon.ico                 -> browser tab icon (multi-size)
+     assets/nexire-logo.webp     -> header + footer logo (400px wide)
+     assets/nexire-logo.jpg      -> original supplied logo (source file)
+     assets/nexire-logo-square.jpg -> square logo used by the JSON-LD
+     assets/icon-192.png         -> web app icon
+     assets/icon-512.png         -> web app icon (large)
+     assets/apple-touch-icon.png -> 180x180 icon for phones
+     assets/founder.webp         -> founder portrait (hero + About section)
+     assets/og-image.jpg         -> social share image (WhatsApp, LinkedIn...)
+     assets/work/*.jpg           -> project previews for the "Selected work" cards
+
+  STILL TO DO (search for "TODO" to find every placeholder):
+     1. FORM_ACCESS_KEY (script.js) -> paste your Web3Forms access key so the
+                       enquiry form e-mails leads to you. Until then the form
+                       opens WhatsApp with the enquiry already filled in.
+     2. GOOGLE_VERIFICATION -> paste your Google Search Console code into the
+                       commented-out google-site-verification tag below, then
+                       remove the comment markers around it.
+     3. BOOKING_URL (script.js) -> paste your scheduling link. Until then the
+                       "Book a free 20-min call" buttons stay hidden.
+     4. OPENING HOURS -> confirm the TODO openingHoursSpecification values in
+                       the ProfessionalService JSON-LD.
+     5. TESTIMONIALS -> add real, permission-given client quotes to the hidden
+                       block in the "Studio note" section (template inside).
+     6. SITE_URL    -> https://YOUR-SITE-HERE (no trailing slash) appears in
+                       the canonical link, Open Graph, schema, sitemap.xml and
+                       robots.txt. Change all of them together when it goes live.
+     7. Social links, phone and e-mail are already filled in.
+  ============================================================================
+-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <meta name="color-scheme" content="light" />
+
+  <!-- ======================================================================
+       SEO: title + description (both contain the main keywords)
+       The description is under 160 characters so search engines show it in full.
+       ====================================================================== -->
+  <title>Nexire Technologies — Website &amp; App Developer in Pondicherry</title>
+  <meta name="description"
+        content="Affordable websites and apps in Pondicherry. I design and build landing pages, e-commerce stores, web apps and CRM software for small businesses across India." />
+
+  <!-- Let Google index the page and follow the links -->
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Puviarasu L — Nexire Technologies" />
+
+  <!-- Must match the sitemap.xml, robots.txt and the JSON-LD below. -->
+  <link rel="canonical" href="https://YOUR-SITE-HERE/" />
+
+  <!-- TODO: Google Search Console verification.
+       1. Paste the code from Search Console in place of YOUR_CODE below.
+       2. Remove the comment markers around the tag so it is sent to browsers.
+       (It stays commented out so no invalid tag is ever published.) -->
+  <!-- <meta name="google-site-verification" content="YOUR_CODE" /> -->
+
+  <!-- Icons + web app manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- The hero photo is the largest visual at the top of the page -->
+  <link rel="preload" as="image" href="assets/hero-workspace.jpg?v=nx3" fetchpriority="high" />
+
+  <!-- ======================================================================
+       OPEN GRAPH + TWITTER CARD (how the link looks when shared)
+       ====================================================================== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nexire Technologies" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://YOUR-SITE-HERE/" />
+  <meta property="og:title" content="Nexire Technologies — Website &amp; App Developer in Pondicherry" />
+  <meta property="og:description"
+        content="Affordable website and app development for small businesses, gyms, cafes, clinics and startups. Based in Pondicherry, serving clients across India." />
+  <meta property="og:image" content="https://YOUR-SITE-HERE/assets/og-image.jpg?v=2" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Nexire Technologies — affordable website and app development agency in Pondicherry, India" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nexire Technologies — Website &amp; App Developer in Pondicherry" />
+  <meta name="twitter:description"
+        content="Affordable website and app development for small businesses, gyms, cafes, clinics and startups. Based in Pondicherry, serving clients across India." />
+  <meta name="twitter:image" content="https://YOUR-SITE-HERE/assets/og-image.jpg?v=2" />
+  <meta name="twitter:image:alt" content="Nexire Technologies — affordable website and app development agency in Pondicherry, India" />
+
+  <!-- ======================================================================
+       FONTS (Playfair Display for headings, Inter for body, JetBrains Mono
+       for small technical labels — all with font-display: swap)
+       ====================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@600;700&amp;display=swap"
+        rel="stylesheet" />
+
+  <!-- Our stylesheet. Paths are relative so you can preview this page locally
+       by simply opening index.html in a browser. -->
+  <link rel="stylesheet" href="style.css?v=13" />
+
+  <!-- Without JavaScript every project is shown and the toggle is pointless -->
+  <noscript>
+    <style>
+      .work-grid.is-collapsed .work-card-extra { display: flex; }
+      .work-more { display: none; }
+    </style>
+  </noscript>
+
+  <!-- Tells CSS that JavaScript is available. Scroll animations are only
+       enabled in that case, so the page still works without JavaScript. -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- ======================================================================
+       STRUCTURED DATA 1: the business (ProfessionalService = a local service)
+       This is what powers rich results and Google Business style info.
+       The price range matches the Pricing section. TODO: confirm the opening
+       hours below — they are still placeholders.
+       ====================================================================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://YOUR-SITE-HERE/#organization",
+    "name": "Nexire Technologies",
+    "alternateName": "Nexire Technologies — Freelance Software Company",
+    "url": "https://YOUR-SITE-HERE/",
+    "description": "Nexire Technologies is a freelance software company offering website building and app development for small businesses, startups and companies. Services include landing pages, e-commerce websites, full stack web applications, mobile apps, CRM software and custom business software.",
+    "logo": "https://YOUR-SITE-HERE/assets/nexire-logo-square.jpg",
+    "image": "https://YOUR-SITE-HERE/assets/og-image.jpg?v=2",
+    "email": "nexiretechnologies@gmail.com",
+    "telephone": "+91-8248391050",
+    "priceRange": "₹5,999 – ₹29,999",
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "09:00",
+      "closes": "19:00"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Puviarasu L",
+      "jobTitle": "Founder & Freelance Software Developer"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Pondicherry",
+      "addressRegion": "Puducherry",
+      "postalCode": "605001",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 11.9416,
+      "longitude": 79.8083
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Pondicherry" },
+      { "@type": "City", "name": "Chennai" },
+      { "@type": "State", "name": "Tamil Nadu" },
+      { "@type": "Country", "name": "India" }
+    ],
+    "serviceType": [
+      "Landing page website design",
+      "E-commerce website development",
+      "Full stack web application development",
+      "Mobile app development",
+      "CRM software development",
+      "Custom business software development"
+    ],
+    "knowsAbout": [
+      "Affordable website design",
+      "Custom software development",
+      "Android app development",
+      "Startup website development"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "telephone": "+91-8248391050",
+      "email": "nexiretechnologies@gmail.com",
+      "areaServed": "IN",
+      "availableLanguage": ["en", "ta"]
+    },
+    "sameAs": [
+      "https://www.instagram.com/puvi.buildz/",
+      "https://www.linkedin.com/in/puviarasu-lenin-47923a38b/"
+    ]
+  }
+  </script>
+
+  <!-- ======================================================================
+       STRUCTURED DATA 2: WebSite — tells Google the site's name and URL.
+       This helps Google show "Nexire Technologies" as the site name.
+       ====================================================================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Nexire Technologies",
+    "alternateName": "Nexire",
+    "url": "https://YOUR-SITE-HERE/"
+  }
+  </script>
+
+  <!-- ======================================================================
+       STRUCTURED DATA 3: FAQPage — mirrors the FAQ section further down.
+       Every question and answer here must match the visible text exactly.
+       ====================================================================== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does it cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every project is quoted individually, because a landing page, an online store and a custom CRM need very different amounts of work. After a short conversation about your pages, features and content, you get one fixed price before anything starts — no hourly surprises. The final quote depends on what your project actually needs; the packages in the Pricing section show where each type of project starts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does it take to build a website?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A landing page usually takes 5–7 days, an e-commerce website or web app takes 2–4 weeks, and CRM or custom business software takes 3–5 weeks. You will always get a realistic timeline with your quote, and you can track progress while I build."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does payment work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You pay 50% as an advance to start the work and the remaining 50% when the project is delivered. Nothing is charged before you have approved a fixed quote."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you provide support after the website is launched?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every project includes free support for 30 days after launch: I fix bugs and small issues at no extra cost during that time. After 30 days, updates, content changes and new features are available as paid work, and I am always happy to answer technical questions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What technologies do you use to build websites and apps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Websites are built with clean, fast HTML, CSS and JavaScript so they load quickly on any phone, and full stack web applications use modern tools such as React, Next.js and Node.js. Mobile apps are developed for Android and iOS using cross-platform frameworks. Everything is chosen for speed, security and easy maintenance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you work with small businesses and startups outside Pondicherry?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. I am based in Pondicherry and work with clients across India remotely. Requirements, designs and updates are all shared online, with calls on WhatsApp or video whenever needed, so your location is never a problem."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you build custom software or a CRM for my company?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Along with websites and apps I build customer management software (CRM), booking systems, billing tools and other custom business software tailored to how your company already works — instead of forcing your team to change its process to fit a ready-made product."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Skip link for keyboard and screen-reader users -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ========================================================================
+       ICON LIBRARY
+       All icons are inline SVG "symbols" so the page needs no icon download.
+       Use them anywhere with:  <svg class="icon"><use href="#icon-name"></use></svg>
+       ======================================================================== -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="icon-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="icon-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+      <symbol id="icon-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/><path d="M17.5 20a5.5 5.5 0 0 0-3-4.9"/></symbol>
+      <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></symbol>
+      <symbol id="icon-store" viewBox="0 0 24 24"><path d="M4 9.5 5.8 4h12.4L20 9.5"/><path d="M4.5 9.5V20h15V9.5"/><path d="M9.5 20v-5.5h5V20"/></symbol>
+      <symbol id="icon-dumbbell" viewBox="0 0 24 24"><path d="M4 9.5v5M7 7v10M17 7v10M20 9.5v5M7 12h10"/></symbol>
+      <symbol id="icon-cup" viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 9.5h1.6a2.5 2.5 0 0 1 0 5H17"/><path d="M5 21h11"/></symbol>
+      <symbol id="icon-pulse" viewBox="0 0 24 24"><path d="M20.5 8.6a5 5 0 0 0-8.5-3.4 5 5 0 0 0-8.5 3.4c0 5 8.5 10.4 8.5 10.4s8.5-5.4 8.5-10.4Z"/><path d="M7.5 11.5h2.5l1.4-3 2 6 1.4-3h2.2"/></symbol>
+      <symbol id="icon-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3Z"/></symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6 7-11.5a7 7 0 1 0-14 0c0 5.5 7 11.5 7 11.5Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+      <symbol id="icon-tag" viewBox="0 0 24 24"><path d="M12.6 3H21v8.4l-8.6 8.6L3 10.6 12.6 3Z"/><circle cx="17" cy="7" r="1.5"/></symbol>
+      <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8Z"/></symbol>
+      <symbol id="icon-sliders" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
+      <symbol id="icon-headset" viewBox="0 0 24 24"><path d="M6 18v-5a6 6 0 0 1 12 0v5"/><rect x="3.5" y="13" width="3.5" height="6.5" rx="1.5"/><rect x="17" y="13" width="3.5" height="6.5" rx="1.5"/></symbol>
+      <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M20.5 5v11.5H9.5L4 20.5V5h16.5Z"/><path d="M8.5 10h7M8.5 13h4"/></symbol>
+      <symbol id="icon-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m14.5 5.5 4 4"/></symbol>
+      <symbol id="icon-rocket" viewBox="0 0 24 24"><path d="M12 2.5c3.4 2 5.5 5.5 5.5 9.5v3L12 21.5 6.5 15v-3c0-4 2.1-7.5 5.5-9.5Z"/><circle cx="12" cy="10" r="1.6"/><path d="M6.5 15 4 20.5l4-2M17.5 15 20 20.5l-4-2"/></symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M5 3h3l1.8 4.2-2 1.6a13.5 13.5 0 0 0 6.4 6.4l1.6-2L20 15v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3 5.2 2 2 0 0 1 5 3Z"/></symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+      <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17L2.2 21.8l5-1.3A9.8 9.8 0 1 0 12 2.2Z"/><path d="M8.6 8.1c0 3 2.3 5.3 5.3 5.3.6 0 1.1-.5 1.1-1l-.2-1-1.6-.6-.8.8a4.7 4.7 0 0 1-2.2-2.2l.8-.8L10.4 7l-1-.2c-.5 0-1 .6-1 1.1Z"/></symbol>
+      <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.8" r=".9"/></symbol>
+      <symbol id="icon-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.6 10.2V17M7.6 7.3v.1M12 17v-3.9a2.4 2.4 0 0 1 4.8 0V17"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 10.5 13.5"/><path d="M18 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V7.5A1.5 1.5 0 0 1 5 6h5"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <!-- Filled four-point star, used as the separator in the marquee strip -->
+      <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.3 7.2 7.2 2.3-7.2 2.3L12 21.5l-2.3-7.2-7.2-2.3 7.2-2.3L12 2.5Z"/></symbol>
+
+    </defs>
+  </svg>
+
+  <!-- ========================================================================
+       HEADER + NAVIGATION (sticky)
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <!-- Reading progress: a thin line that fills as the visitor scrolls -->
+    <div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+    <div class="container header-inner">
+
+      <a class="brand" href="#home" aria-label="Nexire Technologies — back to top">
+        <img class="brand-logo" src="assets/nexire-logo.webp?v=nx4"
+             alt="Nexire Technologies — Innovate, Build, Grow" width="400" height="108" />
+      </a>
+
+      <!-- Hamburger button (only visible on small screens) -->
+      <button class="nav-toggle" id="nav-toggle" type="button"
+              aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <!-- Links marked .nav-link-more appear in the mobile menu only; the
+           desktop bar keeps the five most important links plus the button. -->
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#services">Services</a></li>
+          <li><a class="nav-link" href="#work">Projects</a></li>
+          <li><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-cta-item">
+            <a class="btn btn-primary btn-sm" href="#contact">
+              Start a project
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ======================================================================
+         1. HERO
+         The only <h1> on the page. The photo on the right shows the workspace
+         where every project is designed, coded and tested.
+         ====================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="hero-photo-bg"></span>
+        <span class="hero-grid"></span>
+        <span class="hero-glow hero-glow-a"></span>
+        <span class="hero-glow hero-glow-b"></span>
+        <span class="hero-cursor"></span>
+      </div>
+
+      <div class="container hero-inner">
+
+        <div class="hero-copy">
+
+          <div class="hero-badge reveal">
+            <span class="hero-status" aria-hidden="true"></span>
+            <span>Available for new projects</span>
+            <span class="hero-badge-sep" aria-hidden="true"></span>
+            <span class="hero-badge-loc">Pondicherry, India</span>
+          </div>
+
+          <h1 class="hero-title reveal" id="hero-title">
+            Big-company websites and apps.
+            <span class="accent-text">Small-business pricing.</span>
+          </h1>
+
+          <p class="hero-sub reveal">
+            Nexire Technologies is a freelance software studio building fast, custom
+            websites, e-commerce stores, mobile apps and business software for
+            small businesses across India &mdash; with fixed quotes, direct
+            developer access and no agency markup.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary btn-lg" href="#contact">
+              Start a project
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#work">
+              View my work
+              <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+            </a>
+            <!-- Shown only once BOOKING_URL is set in script.js -->
+            <a class="btn btn-ghost btn-lg booking-cta" href="#" data-booking-link hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+              Book a free 20-min call
+            </a>
+          </div>
+
+          <!-- Honest trust points — no invented numbers -->
+          <ul class="hero-points reveal">
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Fixed quote before work starts</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> You own the code</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Direct line to the developer</li>
+          </ul>
+
+        </div>
+
+        <!-- Work-in-progress photo, styled like the cover of an annual report -->
+        <div class="hero-visual reveal">
+          <!-- Scattered triangle cluster, like a report cover -->
+          <svg class="report-tris" viewBox="0 0 240 190" aria-hidden="true" focusable="false">
+            <polygon points="148,6 208,74 96,74" fill="#1E293B"/>
+            <polygon points="206,58 240,110 176,110" fill="#1D4ED8"/>
+            <polygon points="118,78 172,148 70,148" fill="#1D4ED8" opacity="0.92"/>
+            <polygon points="66,52 106,106 30,106" fill="#1E293B" opacity="0.88"/>
+            <polygon points="176,124 212,174 142,174" fill="#60A5FA" opacity="0.65"/>
+            <polygon points="94,150 118,186 72,186" fill="#1E293B" opacity="0.5"/>
+          </svg>
+
+          <figure class="report-photo">
+            <img src="assets/hero-workspace.jpg?v=nx3"
+                 alt="The Nexire Technologies workspace — a modern development desk where websites and apps are built and tested"
+                 width="1600" height="1200" fetchpriority="high" />
+            <span class="report-tri report-tri-coral" aria-hidden="true"></span>
+            <span class="report-tri report-tri-navy" aria-hidden="true"></span>
+            <span class="report-tri report-tri-teal" aria-hidden="true"></span>
+            <figcaption class="report-badge">
+              <strong>2026</strong>
+              <span>Designed, coded and tested by hand &mdash; no page builders, no templates.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TRUST STRIP — real client names and the tools behind the work
+         ====================================================================== -->
+    <section class="trust-strip" aria-label="Clients and technologies">
+      <div class="container trust-inner">
+        <p class="trust-label">Trusted by businesses in Pondicherry and across India</p>
+
+        <div class="trust-logos">
+          <a class="trust-logo" href="https://mrponline.vercel.app" target="_blank" rel="noopener">
+            MRP <span>Men's Wear</span>
+          </a>
+          <a class="trust-logo" href="https://lionwolf-gym.vercel.app/" target="_blank" rel="noopener">
+            Lionwolf <span>Gym</span>
+          </a>
+          <a class="trust-logo" href="https://sathya-dental-clinic.vercel.app/" target="_blank" rel="noopener">
+            Sathya <span>Dental Clinic</span>
+          </a>
+          <a class="trust-logo" href="https://prime-fitness-club.vercel.app" target="_blank" rel="noopener">
+            Prime <span>Fitness Club</span>
+          </a>
+          <a class="trust-logo" href="https://weekend-coffee.vercel.app/index2.html" target="_blank" rel="noopener">
+            Weekend <span>Coffee</span>
+          </a>
+        </div>
+
+        <div class="trust-tech">
+          <span class="trust-tech-label">Built with</span>
+          <ul>
+            <li>HTML &amp; CSS</li>
+            <li>JavaScript</li>
+            <li>React</li>
+            <li>Next.js</li>
+            <li>Node.js</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. ABOUT THE FOUNDER
+         Placed first so visitors meet the person behind the company before
+         they read about services and pricing.
+         ====================================================================== -->
+    <section class="section section-alt bg-mint" id="about" aria-labelledby="about-title">
+      <div class="container about-inner">
+
+        <!-- Founder profile card (photo: assets/founder.webp) -->
+        <aside class="profile-card reveal" aria-label="Founder profile">
+          <div class="profile-banner" aria-hidden="true"></div>
+          <div class="profile-avatar">
+            <span class="avatar-fallback" aria-hidden="true">P</span>
+            <img src="assets/founder.webp?v=nx3" alt="Puviarasu L, founder of Nexire Technologies"
+                 width="280" height="280" loading="lazy" onerror="this.style.display='none'" />
+          </div>
+          <div class="profile-body">
+            <p class="profile-name">Puviarasu L</p>
+            <p class="profile-role">Founder of Nexire Technologies and Freelance Developer</p>
+
+            <ul class="profile-meta">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>
+                <span><small>Based in</small><strong>Pondicherry, India</strong></span>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#icon-bulb"></use></svg>
+                <span><small>Working with</small><strong>Clients across India</strong></span>
+              </li>
+            </ul>
+
+            <div class="profile-stack">
+              <p class="profile-stack-title">What I build</p>
+              <ul class="chip-list">
+                <li>Landing pages</li>
+                <li>Online stores</li>
+                <li>Web apps</li>
+                <li>Mobile apps</li>
+                <li>CRM software</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+
+        <div class="about-text">
+          <p class="section-tag reveal">The studio</p>
+          <h2 id="about-title" class="reveal">A small studio with a big-company standard</h2>
+          <p class="reveal">
+            Hi, I'm <strong>Puviarasu L</strong> — a second-year Electrical and
+            Electronics Engineering student and the founder of Nexire Technologies. I
+            started this company because too many small businesses near me were
+            either paying far too much for a website or going online with a
+            generic template that never quite fit.
+          </p>
+          <p class="reveal">
+            I build websites, web applications and mobile apps for shops, gyms,
+            cafes, clinics and startups, with a focus on keeping things
+            <strong>affordable, fast and genuinely useful</strong>. You talk
+            directly to the person writing your code, which means quicker
+            decisions, honest timelines and no middle layer.
+          </p>
+
+          <!-- Feature highlights (icon + title + short text) -->
+          <ul class="about-features reveal">
+            <li>
+              <span class="about-feature-icon tint-teal" aria-hidden="true">
+                <svg class="icon"><use href="#icon-tag"></use></svg>
+              </span>
+              <span>
+                <strong>Affordable pricing</strong>
+                <small>Transparent, budget-friendly rates with no hidden costs.</small>
+              </span>
+            </li>
+            <li>
+              <span class="about-feature-icon tint-sky" aria-hidden="true">
+                <svg class="icon"><use href="#icon-chat"></use></svg>
+              </span>
+              <span>
+                <strong>Direct communication</strong>
+                <small>You talk directly to the developer building your project.</small>
+              </span>
+            </li>
+            <li>
+              <span class="about-feature-icon tint-amber" aria-hidden="true">
+                <svg class="icon"><use href="#icon-bolt"></use></svg>
+              </span>
+              <span>
+                <strong>Fast &amp; reliable</strong>
+                <small>Clean code, honest timelines and quick turnaround.</small>
+              </span>
+            </li>
+          </ul>
+
+          <a class="btn btn-primary reveal" href="#contact">
+            Talk to me about your project
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Honest highlights: real counts and promises already made on this page -->
+      <div class="container about-stats">
+        <div class="grid grid-4">
+          <article class="stat-card reveal">
+            <p class="stat-number">5</p>
+            <p class="stat-label">Live projects</p>
+          </article>
+          <article class="stat-card reveal">
+            <p class="stat-number">30</p>
+            <p class="stat-label">Days free support</p>
+          </article>
+          <article class="stat-card reveal">
+            <p class="stat-number">5–7</p>
+            <p class="stat-label">Days landing page delivery</p>
+          </article>
+          <article class="stat-card reveal">
+            <p class="stat-number">1<span>:1</span></p>
+            <p class="stat-label">Direct developer</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SERVICES — 6 cards
+         ====================================================================== -->
+    <section class="section bg-sky" id="services" aria-labelledby="services-title">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="section-tag">Capabilities</p>
+          <h2 id="services-title">Websites, apps and software built around your business</h2>
+          <p class="section-lead">
+            From a single landing page to a complete custom software system, every
+            project is designed and engineered to fit how your business actually works.
+          </p>
+        </header>
+
+        <div class="grid grid-3">
+
+          <!-- data-service: script.js uses it to pre-fill the enquiry form -->
+          <article class="card reveal">
+            <span class="tile tint-sky" aria-hidden="true"><svg class="icon"><use href="#icon-monitor"></use></svg></span>
+            <h3>Landing page websites</h3>
+            <p>
+              A fast, single-page website that explains what you do and turns
+              visitors into enquiries. Ideal for local businesses and new startups.
+            </p>
+            <a class="link-arrow card-link" href="#contact" data-service="a landing page website">
+              Get a quote
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </article>
+
+          <article class="card reveal">
+            <span class="tile tint-amber" aria-hidden="true"><svg class="icon"><use href="#icon-cart"></use></svg></span>
+            <h3>E-commerce websites</h3>
+            <p>
+              Sell online with product catalogues, cart, secure checkout and order
+              management — affordable e-commerce development for small retailers.
+            </p>
+            <a class="link-arrow card-link" href="#contact" data-service="an e-commerce website">
+              Get a quote
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </article>
+
+          <article class="card reveal">
+            <span class="tile tint-violet" aria-hidden="true"><svg class="icon"><use href="#icon-layers"></use></svg></span>
+            <h3>Full stack web applications</h3>
+            <p>
+              Web application development with dashboards, logins and databases —
+              built by a full stack developer using modern, reliable tools.
+            </p>
+            <a class="link-arrow card-link" href="#contact" data-service="a full stack web application">
+              Get a quote
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </article>
+
+          <article class="card reveal">
+            <span class="tile tint-teal" aria-hidden="true"><svg class="icon"><use href="#icon-smartphone"></use></svg></span>
+            <h3>Mobile app development</h3>
+            <p>
+              Android and iOS apps designed around your customers' daily needs —
+              mobile app development that works smoothly on every device.
+            </p>
+            <a class="link-arrow card-link" href="#contact" data-service="a mobile app">
+              Get a quote
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </article>
+
+          <article class="card reveal">
+            <span class="tile tint-rose" aria-hidden="true"><svg class="icon"><use href="#icon-users"></use></svg></span>
+            <h3>Customer management software</h3>
+            <p>
+              CRM software development to track leads, customers, follow-ups and
+              payments in one simple place your team will actually use.
+            </p>
+            <a class="link-arrow card-link" href="#contact" data-service="CRM software">
+              Get a quote
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </article>
+
+          <article class="card reveal">
+            <span class="tile tint-lime" aria-hidden="true"><svg class="icon"><use href="#icon-code"></use></svg></span>
+            <h3>Customised software for companies</h3>
+            <p>
+              Billing, booking, inventory or reporting tools built as custom
+              software development around your existing workflow.
+            </p>
+            <a class="link-arrow card-link" href="#contact" data-service="custom software for my company">
+              Get a quote
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. INDUSTRIES WE SERVE
+         ====================================================================== -->
+    <section class="section section-alt bg-mint" id="industries" aria-labelledby="industries-title">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="section-tag">Industries</p>
+          <h2 id="industries-title">Built for businesses like yours</h2>
+          <p class="section-lead">
+            I work with small businesses, shops and startups across India, and with
+            international clients remotely — always closely.
+          </p>
+        </header>
+
+        <ul class="grid industries">
+          <li class="industry reveal">
+            <span class="tile tint-sky" aria-hidden="true"><svg class="icon"><use href="#icon-store"></use></svg></span>
+            <div>
+              <h3>Retail</h3>
+              <p>Shops &amp; clothing stores</p>
+            </div>
+          </li>
+          <li class="industry reveal">
+            <span class="tile tint-rose" aria-hidden="true"><svg class="icon"><use href="#icon-dumbbell"></use></svg></span>
+            <div>
+              <h3>Gyms &amp; Fitness</h3>
+              <p>Clubs &amp; trainers</p>
+            </div>
+          </li>
+          <li class="industry reveal">
+            <span class="tile tint-amber" aria-hidden="true"><svg class="icon"><use href="#icon-cup"></use></svg></span>
+            <div>
+              <h3>Restaurants &amp; Cafes</h3>
+              <p>Menus &amp; table bookings</p>
+            </div>
+          </li>
+          <li class="industry reveal">
+            <span class="tile tint-teal" aria-hidden="true"><svg class="icon"><use href="#icon-pulse"></use></svg></span>
+            <div>
+              <h3>Clinics</h3>
+              <p>Appointments &amp; info</p>
+            </div>
+          </li>
+          <li class="industry reveal">
+            <span class="tile tint-violet" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+            <div>
+              <h3>Startups</h3>
+              <p>Launch-ready websites</p>
+            </div>
+          </li>
+          <li class="industry reveal">
+            <span class="tile tint-lime" aria-hidden="true"><svg class="icon"><use href="#icon-pin"></use></svg></span>
+            <div>
+              <h3>Local businesses</h3>
+              <p>Service &amp; trade businesses</p>
+            </div>
+          </li>
+          <li class="industry industry-wide reveal">
+            <span class="tile tint-sky" aria-hidden="true"><svg class="icon"><use href="#icon-globe"></use></svg></span>
+            <div>
+              <h3>International clients</h3>
+              <p>Remote projects for businesses outside India — same direct developer, same fixed quote.</p>
+            </div>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. FEATURED WORK — real projects with live links
+         Previews live in assets/work/. To change one, replace the file with a
+         1200 x 750 (16:10) screenshot and keep the same name.
+         ====================================================================== -->
+    <section class="section bg-sky" id="work" aria-labelledby="work-title">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="section-tag">Selected work</p>
+          <h2 id="work-title">Real projects, live in production</h2>
+          <p class="section-lead">
+            No concept shots. These are real websites built for real businesses —
+            open any of them to see the quality you can expect for your own.
+          </p>
+        </header>
+
+        <div class="grid work-grid is-collapsed" id="work-grid">
+
+          <article class="work-card reveal">
+            <a class="work-browser" href="https://mrponline.vercel.app" target="_blank" rel="noopener"
+               aria-label="Open the MRP Men's Wear e-commerce website at mrponline.vercel.app in a new tab">
+              <span class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">mrponline.vercel.app</span>
+              </span>
+              <img src="assets/work/mrp-mens-wear.jpg?v=nx3"
+                   alt="MRP Men's Wear — premium men's fashion e-commerce store built by Nexire Technologies"
+                   width="1200" height="750" loading="lazy" decoding="async" />
+            </a>
+            <div class="work-body">
+              <p class="work-tag">E-commerce website</p>
+              <h3>MRP Men's Wear</h3>
+              <p>
+                An affordable e-commerce store for a men's clothing retailer —
+                product listings, categories and a simple path from browsing to
+                ordering.
+              </p>
+              <ul class="chip-list work-chips" aria-label="Features">
+                <li>Product listings</li>
+                <li>Categories</li>
+                <li>Order tracking</li>
+              </ul>
+              <a class="link-arrow" href="https://mrponline.vercel.app" target="_blank" rel="noopener">
+                Visit the MRP Men's Wear website
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+              </a>
+              <!-- Tells visitors what they will see first, so it is not confusing -->
+              <p class="work-note">Heads-up: the store opens on a free account sign-up page — create an account to browse the products.</p>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <a class="work-browser" href="https://lionwolf-gym.vercel.app/" target="_blank" rel="noopener"
+               aria-label="Open the Lionwolf Gym strength club website at lionwolf-gym.vercel.app in a new tab">
+              <span class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">lionwolf-gym.vercel.app</span>
+              </span>
+              <img src="assets/work/lionwolf-gym.jpg?v=nx3"
+                   alt="Screenshot of the Lionwolf Gym strength club website built by Nexire Technologies"
+                   width="1200" height="750" loading="lazy" decoding="async" />
+            </a>
+            <div class="work-body">
+              <p class="work-tag">Strength club website</p>
+              <h3>Lionwolf Gym</h3>
+              <p>
+                A bold, high-contrast website for a strength-training club — programs,
+                class schedule and membership tiers presented with real attitude.
+              </p>
+              <ul class="chip-list work-chips" aria-label="Features">
+                <li>Programs</li>
+                <li>Class schedule</li>
+                <li>Membership</li>
+              </ul>
+              <a class="link-arrow" href="https://lionwolf-gym.vercel.app/" target="_blank" rel="noopener">
+                Visit the Lionwolf Gym website
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="work-card reveal">
+            <a class="work-browser" href="https://sathya-dental-clinic.vercel.app/" target="_blank" rel="noopener"
+               aria-label="Open the Sathya Dental Clinic website at sathya-dental-clinic.vercel.app in a new tab">
+              <span class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">sathya-dental-clinic.vercel.app</span>
+              </span>
+              <img src="assets/work/sathya-dental-clinic.jpg?v=nx3"
+                   alt="Screenshot of the Sathya Dental Clinic website built by Nexire Technologies"
+                   width="1200" height="750" loading="lazy" decoding="async" />
+            </a>
+            <div class="work-body">
+              <p class="work-tag">Dental clinic website</p>
+              <h3>Sathya Dental Clinic</h3>
+              <p>
+                A calm, trust-first clinic website covering treatments, dentists and
+                appointment booking — built to turn local searches into booked visits.
+              </p>
+              <ul class="chip-list work-chips" aria-label="Features">
+                <li>Treatments</li>
+                <li>Doctors</li>
+                <li>Appointments</li>
+              </ul>
+              <a class="link-arrow" href="https://sathya-dental-clinic.vercel.app/" target="_blank" rel="noopener">
+                Visit the Sathya Dental Clinic website
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="work-card work-card-extra reveal">
+            <a class="work-browser" href="https://prime-fitness-club.vercel.app" target="_blank" rel="noopener"
+               aria-label="Open the Prime Fitness Club gym website at prime-fitness-club.vercel.app in a new tab">
+              <span class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">prime-fitness-club.vercel.app</span>
+              </span>
+              <img src="assets/work/prime-fitness-club.jpg?v=nx3"
+                   alt="Screenshot of the Prime Fitness Club gym website built by Nexire Technologies"
+                   width="1200" height="750" loading="lazy" decoding="async" />
+            </a>
+            <div class="work-body">
+              <p class="work-tag">Gym website</p>
+              <h3>Prime Fitness Club</h3>
+              <p>
+                A fitness club website presenting membership plans, facilities and
+                timings clearly, so new members can enquire in one tap.
+              </p>
+              <ul class="chip-list work-chips" aria-label="Features">
+                <li>Membership plans</li>
+                <li>Facilities</li>
+                <li>Timings</li>
+              </ul>
+              <a class="link-arrow" href="https://prime-fitness-club.vercel.app" target="_blank" rel="noopener">
+                Visit the Prime Fitness Club website
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="work-card work-card-extra reveal">
+            <!-- Linked straight to the cafe page (index2.html). The site's root
+                 address currently shows a login screen first. -->
+            <a class="work-browser" href="https://weekend-coffee.vercel.app/index2.html" target="_blank" rel="noopener"
+               aria-label="Open the Weekend Coffee cafe website at weekend-coffee.vercel.app in a new tab">
+              <span class="browser-bar" aria-hidden="true">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-url">weekend-coffee.vercel.app</span>
+              </span>
+              <img src="assets/work/weekend-coffee.jpg?v=nx3"
+                   alt="Screenshot of the Weekend Coffee cafe website built by Nexire Technologies"
+                   width="1200" height="750" loading="lazy" decoding="async" />
+            </a>
+            <div class="work-body">
+              <p class="work-tag">Cafe website</p>
+              <h3>Weekend Coffee</h3>
+              <p>
+                A warm, simple cafe website with the menu, location and contact
+                details — designed to bring more walk-ins and orders.
+              </p>
+              <ul class="chip-list work-chips" aria-label="Features">
+                <li>Menu</li>
+                <li>Location</li>
+                <li>Contact</li>
+              </ul>
+              <a class="link-arrow" href="https://weekend-coffee.vercel.app/index2.html" target="_blank" rel="noopener">
+                Visit the Weekend Coffee website
+                <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+              </a>
+              <!-- Tells visitors what they will see first, so it is not confusing -->
+              <p class="work-note">Opens straight on the cafe page — no sign-up needed.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Reveals the remaining projects. Hidden by default so the grid stays
+             focused on the three strongest case studies; script.js toggles it. -->
+        <div class="work-more">
+          <button class="btn btn-ghost work-toggle" type="button"
+                  id="work-toggle" aria-expanded="false" aria-controls="work-grid">
+            <span class="work-toggle-label">View all projects</span>
+            <span class="work-toggle-count" aria-hidden="true">5</span>
+            <svg class="icon work-toggle-icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </button>
+          <p class="work-more-note">Three featured case studies shown &middot; five live projects in total</p>
+        </div>
+
+        <!-- Honest gap-filler: these services exist but have no public case study yet -->
+        <aside class="work-coming reveal">
+          <span class="work-coming-icon" aria-hidden="true">
+            <svg class="icon"><use href="#icon-layers"></use></svg>
+          </span>
+          <div class="work-coming-body">
+            <p class="work-coming-tag">Web apps, mobile apps and CRM</p>
+            <p class="work-coming-text">More case studies coming soon — ask me for a live demo.</p>
+          </div>
+          <a class="btn btn-whatsapp btn-sm work-coming-btn"
+             href="https://wa.me/918248391050?text=Hi%20Nexire%20Technologies%2C%20I%27d%20like%20a%20live%20demo%20of%20the%20web%20apps%2C%20mobile%20apps%20and%20CRM%20systems%20you%20build."
+             target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+            Ask for a live demo
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5b. STUDIO NOTE
+         An honest alternative to placeholder testimonials: no invented client
+         quotes. When real quotes are available, add them back as cards here.
+         ====================================================================== -->
+    <section class="section studio-note" id="feedback" aria-labelledby="feedback-title">
+      <div class="container studio-note-grid">
+
+        <div class="studio-note-copy">
+          <p class="section-tag reveal">The working relationship</p>
+          <h2 id="feedback-title" class="reveal">Straight answers, not sales talk.</h2>
+          <p class="section-lead reveal">
+            You will not find invented reviews or stock client photos here. You will
+            find a developer who tells you what your project really needs — and
+            what it does not — before you spend a rupee.
+          </p>
+          <a class="btn btn-primary reveal" href="#contact">
+            Talk to me directly
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </a>
+        </div>
+
+        <figure class="studio-quote reveal">
+          <span class="studio-quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote>
+            <p>If a feature will not help your business, I will tell you before you pay for it.</p>
+          </blockquote>
+          <figcaption>
+            <strong>Puviarasu L</strong>
+            <span>Founder &amp; freelance developer</span>
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <div class="container">
+        <ul class="studio-principles">
+          <li class="reveal">
+            <span class="studio-principle-num">01</span>
+            <strong>Fixed quote before work starts</strong>
+            <small>You approve the exact price before anything is built.</small>
+          </li>
+          <li class="reveal">
+            <span class="studio-principle-num">02</span>
+            <strong>One developer, start to finish</strong>
+            <small>No account managers and no hand-offs to another team.</small>
+          </li>
+          <li class="reveal">
+            <span class="studio-principle-num">03</span>
+            <strong>The code is yours</strong>
+            <small>No platform lock-in and no monthly website fees.</small>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ==================================================================
+           CLIENT WORDS — real, permission-given quotes only.
+           The block stays hidden until it is filled: remove the "hidden"
+           attribute below, then copy the commented-out card template inside
+           for each quote. Do not publish invented testimonials.
+           ================================================================== -->
+      <div class="container">
+        <div class="studio-testimonials" hidden>
+          <h3 class="studio-testimonials-title">Client words</h3>
+          <ul class="studio-testimonial-grid">
+            <!--
+            <li class="studio-testimonial">
+              <blockquote>
+                <p>Exact words the client agreed to publish.</p>
+              </blockquote>
+              <footer>
+                <strong>Client name</strong>
+                <span>Business, city</span>
+              </footer>
+            </li>
+            -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. WHY NEXIRE
+         ====================================================================== -->
+    <section class="section section-alt bg-mint" id="why-us" aria-labelledby="why-title">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="section-tag">Why Nexire Technologies</p>
+          <h2 id="why-title">Why businesses choose me over a template</h2>
+          <p class="section-lead">
+            Working directly with the developer means honest pricing, faster
+            decisions and code you actually own.
+          </p>
+        </header>
+
+        <div class="grid grid-4 why-grid">
+
+          <article class="mini-card reveal">
+            <span class="tile tint-teal" aria-hidden="true"><svg class="icon"><use href="#icon-tag"></use></svg></span>
+            <h3>Transparent pricing</h3>
+            <p>
+              Affordable website design and development without the
+              hidden agency costs. You pay for what your business needs — nothing extra.
+              Get a custom quote for your project.
+            </p>
+          </article>
+
+          <article class="mini-card reveal">
+            <span class="tile tint-amber" aria-hidden="true"><svg class="icon"><use href="#icon-bolt"></use></svg></span>
+            <h3>Fast delivery</h3>
+            <p>
+              Short, focused builds with regular updates. Most small business
+              websites go live quickly, and you always know the current status.
+            </p>
+          </article>
+
+          <article class="mini-card reveal">
+            <span class="tile tint-violet" aria-hidden="true"><svg class="icon"><use href="#icon-sliders"></use></svg></span>
+            <h3>Custom-built for you</h3>
+            <p>
+              No recycled template. Every page, colour and feature is designed
+              around your business, your customers and how you work.
+            </p>
+          </article>
+
+          <article class="mini-card reveal">
+            <span class="tile tint-sky" aria-hidden="true"><svg class="icon"><use href="#icon-headset"></use></svg></span>
+          <h3>Ongoing support</h3>
+          <p>
+              I stay available after launch for updates, fixes and questions —
+              your website keeps improving as your business grows.
+          </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. OUR PROCESS
+         ====================================================================== -->
+    <section class="section bg-sky" id="process" aria-labelledby="process-title">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="section-tag">My process</p>
+          <h2 id="process-title">A simple four-step process</h2>
+          <p class="section-lead">
+            Clear steps, no jargon, and you are involved at every stage.
+          </p>
+        </header>
+
+        <ol class="steps">
+
+          <li class="step reveal">
+            <div class="step-head">
+              <span class="tile tint-teal" aria-hidden="true"><svg class="icon"><use href="#icon-chat"></use></svg></span>
+              <span class="step-num" aria-hidden="true">01</span>
+            </div>
+            <h3>Discuss</h3>
+            <p>
+              A free consultation where I get to know your business, your goals
+              and your budget — then I suggest the most sensible option.
+            </p>
+          </li>
+
+          <li class="step reveal">
+            <div class="step-head">
+              <span class="tile tint-sky" aria-hidden="true"><svg class="icon"><use href="#icon-pen"></use></svg></span>
+              <span class="step-num" aria-hidden="true">02</span>
+            </div>
+            <h3>Design</h3>
+            <p>
+              You see the layout and design direction first, with room for changes,
+              so nothing is built on guesswork.
+            </p>
+          </li>
+
+          <li class="step reveal">
+            <div class="step-head">
+              <span class="tile tint-violet" aria-hidden="true"><svg class="icon"><use href="#icon-code"></use></svg></span>
+              <span class="step-num" aria-hidden="true">03</span>
+            </div>
+            <h3>Build</h3>
+            <p>
+              The site or app is developed, tested on phones and desktops, and
+              shared with you for review before it goes live.
+            </p>
+          </li>
+
+          <li class="step reveal">
+            <div class="step-head">
+              <span class="tile tint-amber" aria-hidden="true"><svg class="icon"><use href="#icon-rocket"></use></svg></span>
+              <span class="step-num" aria-hidden="true">04</span>
+            </div>
+            <h3>Launch &amp; Support</h3>
+            <p>
+              I publish the project, connect your domain, and stay available for
+              updates, fixes and future features.
+            </p>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. WHAT YOU GET — what every Nexire Technologies project includes
+         ====================================================================== -->
+    <section class="section" id="included" aria-labelledby="included-title">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="section-tag">What's included</p>
+          <h2 id="included-title">What you get with every project</h2>
+          <p class="section-lead">
+            The same care goes into every build, whether it is a single landing
+            page or a complete custom software system.
+          </p>
+        </header>
+
+        <div class="included-panel reveal">
+          <div class="included-banner" aria-hidden="true"></div>
+          <div class="included-body">
+            <ul class="included-list">
+              <li class="included-item">
+                <span class="tile tint-teal" aria-hidden="true"><svg class="icon"><use href="#icon-code"></use></svg></span>
+                <span>
+                  <strong>Complete source code</strong>
+                  <small>You own everything I build — no lock-in and no monthly platform fees.</small>
+                </span>
+              </li>
+              <li class="included-item">
+                <span class="tile tint-sky" aria-hidden="true"><svg class="icon"><use href="#icon-smartphone"></use></svg></span>
+                <span>
+                  <strong>Mobile-first design</strong>
+                  <small>Made to look and work great on phones first, then scaled up to laptops.</small>
+                </span>
+              </li>
+              <li class="included-item">
+                <span class="tile tint-lime" aria-hidden="true"><svg class="icon"><use href="#icon-bolt"></use></svg></span>
+                <span>
+                  <strong>Speed &amp; SEO basics</strong>
+                  <small>Fast-loading pages with clean structure, meta tags and a sitemap for Google.</small>
+                </span>
+              </li>
+              <li class="included-item">
+                <span class="tile tint-amber" aria-hidden="true"><svg class="icon"><use href="#icon-tag"></use></svg></span>
+                <span>
+                  <strong>Fixed quote first</strong>
+                  <small>You approve the exact price before any work starts — no surprise charges later.</small>
+                </span>
+              </li>
+              <li class="included-item">
+                <span class="tile tint-violet" aria-hidden="true"><svg class="icon"><use href="#icon-pen"></use></svg></span>
+                <span>
+                  <strong>Changes while I build</strong>
+                  <small>You review the design direction and request changes before anything goes live.</small>
+                </span>
+              </li>
+              <!-- TODO(support): confirm the 30-day free support window and that
+                   updates are paid after it. Keep this line, the "Ongoing
+                   support" card and the FAQ answer saying the same thing. -->
+              <li class="included-item">
+                <span class="tile tint-rose" aria-hidden="true"><svg class="icon"><use href="#icon-headset"></use></svg></span>
+                <span>
+                  <strong>Support after launch</strong>
+                  <small>Free fixes for 30 days after launch, then paid updates whenever you need them.</small>
+                </span>
+              </li>
+              <li class="included-item">
+                <span class="tile tint-teal" aria-hidden="true"><svg class="icon"><use href="#icon-chat"></use></svg></span>
+                <span>
+                  <strong>Direct developer line</strong>
+                  <small>You always talk to the person writing your code — no middle layer.</small>
+                </span>
+              </li>
+              <li class="included-item">
+                <span class="tile tint-sky" aria-hidden="true"><svg class="icon"><use href="#icon-bulb"></use></svg></span>
+                <span>
+                  <strong>Honest advice</strong>
+                  <small>If a feature will not help your business, I will say so before you pay for it.</small>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. PRICING — three honest starting points
+         Keep these starting prices in step with "priceRange" in the
+         ProfessionalService JSON-LD at the top of this file.
+         ====================================================================== -->
+    <section class="section bg-sky" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="section-tag">Pricing</p>
+          <h2 id="pricing-title">Clear packages, fixed before we start</h2>
+          <p class="section-lead">
+            Pick the closest starting point. Every project is then quoted exactly —
+            based on your pages, features and content — before any work begins.
+          </p>
+        </header>
+
+        <div class="pricing-grid">
+
+          <article class="price-card reveal">
+            <p class="price-kicker">Package 01</p>
+            <h3>Landing Page</h3>
+            <p class="price-desc">
+              A single, focused page that explains what you do and turns visitors
+              into enquiries.
+            </p>
+
+            <p class="price-amount"><span>Starting from</span> <strong>₹5,999</strong></p>
+
+            <ul class="price-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>One long-form page designed around your business</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Mobile-first layout and fast loading</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Enquiry form and WhatsApp buttons</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Basic SEO, sitemap and share previews</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>30 days of free support after launch</li>
+            </ul>
+
+            <p class="price-time">
+              <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+              Typical timeline: <strong>5–7 days</strong>
+            </p>
+
+            <a class="btn btn-ghost btn-full price-cta" href="#contact"
+               data-service="Website Development">Get a quote</a>
+          </article>
+
+          <article class="price-card price-card-featured reveal">
+            <p class="price-kicker">Package 02</p>
+            <h3>Business Website / E-commerce</h3>
+            <p class="price-desc">
+              A multi-page website or a complete online store, built to sell and
+              ready to grow with you.
+            </p>
+
+            <p class="price-amount"><span>Starting from</span> <strong>₹13,999</strong></p>
+
+            <ul class="price-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Multi-page website or product catalogue</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Cart, checkout and order notifications for stores</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Service or product pages you can update</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Basic SEO, sitemap and share previews</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>30 days of free support after launch</li>
+            </ul>
+
+            <p class="price-time">
+              <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+              Typical timeline: <strong>2–4 weeks</strong>
+            </p>
+
+            <a class="btn btn-primary btn-full price-cta" href="#contact"
+               data-service="E-Commerce Development">Get a quote</a>
+          </article>
+
+          <article class="price-card reveal">
+            <p class="price-kicker">Package 03</p>
+            <h3>Custom App / CRM</h3>
+            <p class="price-desc">
+              Web or mobile software built around the way your team already works —
+              not the other way round.
+            </p>
+
+            <p class="price-amount"><span>Starting from</span> <strong>₹29,999</strong></p>
+
+            <ul class="price-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Custom web app, mobile app or CRM</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>User accounts, roles and dashboards</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Database, integrations and admin panel</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Testing on real phones and desktops</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>30 days of free support after launch</li>
+            </ul>
+
+            <p class="price-time">
+              <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+              Typical timeline: <strong>3–5 weeks</strong>
+            </p>
+
+            <a class="btn btn-ghost btn-full price-cta" href="#contact"
+               data-service="Custom Software Development">Get a quote</a>
+          </article>
+
+        </div>
+
+        <p class="pricing-note reveal">
+          The final price is confirmed in writing before work starts. Need something
+          different? Tell me what you have in mind and I will quote it honestly.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. FAQ — matches the FAQPage structured data above
+         <details>/<summary> works even with JavaScript disabled.
+         ====================================================================== -->
+    <section class="section bg-mint" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+
+        <div class="faq-intro">
+          <p class="section-tag reveal">FAQ</p>
+          <h2 id="faq-title" class="reveal">Frequently asked questions</h2>
+          <p class="section-lead reveal">
+            The questions I hear most often about timelines, support and
+            the technology behind your project.
+          </p>
+          <div class="faq-help reveal">
+            <p>Still have a question?</p>
+            <a class="btn btn-whatsapp" href="https://wa.me/918248391050?text=Hi%20Nexire%20Technologies%2C%20I%27d%20like%20to%20ask%20a%20question%20about%20a%20website%20or%20app."
+               target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+              Ask on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="faq-list">
+
+          <!-- The answers below are copied word-for-word into the FAQPage
+               JSON-LD at the top of this file. Change both together. -->
+
+          <details class="faq-item reveal">
+            <summary>
+              <h3>How much does it cost?</h3>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Every project is quoted individually, because a landing page, an
+                online store and a custom CRM need very different amounts of work.
+                After a short conversation about your pages, features and content,
+                you get one fixed price before anything starts — no hourly
+                surprises. The final quote depends on what your project actually
+                needs; the packages in the Pricing section show where each type of
+                project starts.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <h3>How long does it take to build a website?</h3>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                A landing page usually takes 5–7 days, an e-commerce website or
+                web app takes 2–4 weeks, and CRM or custom business software
+                takes 3–5 weeks. You will always get a realistic timeline with
+                your quote, and you can track progress while I build.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <h3>How does payment work?</h3>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                You pay 50% as an advance to start the work and the remaining
+                50% when the project is delivered. Nothing is charged before
+                you have approved a fixed quote.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <h3>Do you provide support after the website is launched?</h3>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Yes. Every project includes free support for 30 days after
+                launch: I fix bugs and small issues at no extra cost during that
+                time. After 30 days, updates, content changes and new features
+                are available as paid work, and I am always happy to answer
+                technical questions.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <h3>What technologies do you use to build websites and apps?</h3>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Websites are built with clean, fast HTML, CSS and JavaScript so they
+                load quickly on any phone, and full stack web applications use
+                modern tools such as React, Next.js and Node.js. Mobile apps are
+                developed for Android and iOS using cross-platform frameworks.
+                Everything is chosen for speed, security and easy maintenance.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <h3>Do you work with small businesses and startups outside Pondicherry?</h3>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Yes. I am based in Pondicherry and work with clients across India
+                remotely. Requirements, designs and updates are all shared online,
+                with calls on WhatsApp or video whenever needed, so your location
+                is never a problem.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <h3>Can you build custom software or a CRM for my company?</h3>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Yes. Along with websites and apps I build customer management
+                software (CRM), booking systems, billing tools and other custom
+                business software tailored to how your company already works —
+                instead of forcing your team to change its process to fit a
+                ready-made product.
+              </p>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         11. CONTACT
+         ====================================================================== -->
+    <section class="section section-alt bg-sky" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+
+        <header class="section-head reveal">
+          <p class="section-tag">Contact</p>
+          <h2 id="contact-title">Start your project</h2>
+          <p class="section-lead">
+            Share your project details and I'll get back to you with a clear timeline
+            and a fixed quote. No pressure, no obligation — just an honest conversation.
+          </p>
+        </header>
+
+        <div class="contact-grid">
+
+          <!-- Direct contact methods -->
+          <div class="contact-info reveal">
+
+            <a class="contact-method contact-method-primary"
+               href="https://wa.me/918248391050?text=Hi%20Nexire%20Technologies%2C%20I%27d%20like%20a%20free%20consultation%20about%20a%20website%20or%20app."
+               target="_blank" rel="noopener">
+              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#icon-whatsapp"></use></svg></span>
+              <span class="contact-body">
+                <strong>Chat on WhatsApp</strong>
+                <small>Fastest reply — usually within a few hours</small>
+              </span>
+            </a>
+
+            <!-- Shown only once BOOKING_URL is set in script.js -->
+            <a class="btn btn-ghost btn-full booking-cta contact-book" href="#" data-booking-link hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+              Book a free 20-min call
+            </a>
+
+            <a class="contact-method" href="tel:+918248391050">
+              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#icon-phone"></use></svg></span>
+              <span class="contact-body">
+                <strong>Call or message</strong>
+                <small>+91 82483 91050</small>
+              </span>
+            </a>
+
+            <a class="contact-method" href="mailto:nexiretechnologies@gmail.com">
+              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#icon-mail"></use></svg></span>
+              <span class="contact-body">
+                <strong>Email me</strong>
+                <small>nexiretechnologies@gmail.com</small>
+              </span>
+            </a>
+
+            <div class="contact-method">
+              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#icon-pin"></use></svg></span>
+              <span class="contact-body">
+                <strong>Based in Pondicherry, India</strong>
+                <small>Working with clients across India &amp; remotely</small>
+              </span>
+            </div>
+
+            <div class="contact-social">
+              <a href="https://www.instagram.com/puvi.buildz/" target="_blank" rel="noopener"
+                 aria-label="Puviarasu on Instagram (@puvi.buildz)">
+                <svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/puviarasu-lenin-47923a38b/" target="_blank" rel="noopener"
+                 aria-label="Puviarasu Lenin on LinkedIn">
+                <svg class="icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Project enquiry form.
+               On submit, script.js validates the details and sends them via Web3Forms
+               (see FORM_ACCESS_KEY in script.js) to your email. -->
+          <form class="contact-form reveal" id="enquiry-form" novalidate>
+            <h3 class="form-title">Submit Project Enquiry</h3>
+
+            <!-- Honeypot: invisible to people and screen readers, but bots fill
+                 it in. script.js silently ignores any submission that does. -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="botcheck">Leave this field empty</label>
+              <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" />
+            </div>
+
+            <div class="field">
+              <label for="name">Full Name <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name"
+                     placeholder="e.g. Karthik R" required />
+            </div>
+
+            <div class="field">
+              <label for="company">Business / Company Name</label>
+              <input type="text" id="company" name="company" autocomplete="organization"
+                     placeholder="e.g. Prime Fitness Club" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email"
+                     placeholder="e.g. karthik@example.com" required />
+            </div>
+
+            <div class="field">
+              <label for="phone">WhatsApp / Phone Number <span class="required" aria-hidden="true">*</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel"
+                     inputmode="tel" placeholder="e.g. 98765 43210" required />
+            </div>
+
+            <div class="field">
+              <label for="service">Service Required <span class="required" aria-hidden="true">*</span></label>
+              <select id="service" name="service" required>
+                <option value="" selected disabled>Choose a service</option>
+                <option value="Website Development">Website Development</option>
+                <option value="E-Commerce Development">E-Commerce Development</option>
+                <option value="Full-Stack Application">Full-Stack Application</option>
+                <option value="Mobile App Development">Mobile App Development</option>
+                <option value="CRM Software">CRM Software</option>
+                <option value="Custom Software Development">Custom Software Development</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="description">Project Description <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="description" name="description" rows="4" required
+                        placeholder="Describe your project, goals, target audience, and any specific features you need..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="additional">Additional Requirements</label>
+              <textarea id="additional" name="additional" rows="3"
+                        placeholder="Any specific technologies, integrations, timeline, budget range, or other details..."></textarea>
+            </div>
+
+            <!-- While the details are being sent, script.js disables this button
+                 and swaps its label for data-loading-text. -->
+            <button class="btn btn-primary btn-lg btn-full" type="submit" data-loading-text="Submitting…">
+              <span class="btn-label">Submit Project Enquiry</span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </button>
+
+            <p class="form-consent">
+              By submitting, you agree to be contacted about your project — see the
+              <a href="privacy.html">Privacy Policy</a>.
+            </p>
+
+            <!-- JavaScript fills this in when something is missing -->
+            <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
+
+            <p class="form-help">
+              You can also
+              <a href="mailto:nexiretechnologies@gmail.com?subject=Project%20Enquiry%20for%20Nexire%20Technologies">email me</a>
+              or
+              <a href="https://wa.me/918248391050?text=Hi%20Nexire%20Technologies%2C%20I%27d%20like%20to%20discuss%20a%20project."
+                 target="_blank" rel="noopener">message me on WhatsApp</a>.
+            </p>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         12. FINAL CALL TO ACTION
+         ====================================================================== -->
+    <section class="section-cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band reveal">
+          <p class="section-tag">Let's talk</p>
+          <h2 id="cta-title">Have a project in mind? Let's build it properly.</h2>
+          <p>
+            Tell me what you're building and I'll reply with an honest opinion, a
+            realistic timeline and a fixed quote — no pressure, no obligation.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-whatsapp btn-lg"
+               href="https://wa.me/918248391050?text=Hi%20Nexire%20Technologies%2C%20I%27d%20like%20to%20discuss%20a%20project."
+               target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+              Chat on WhatsApp
+            </a>
+            <!-- Shown only once BOOKING_URL is set in script.js -->
+            <a class="btn btn-outline-light btn-lg booking-cta" href="#" data-booking-link hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+              Book a free 20-min call
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="tel:+918248391050">
+              <svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>
+              Call +91 82483 91050
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       13. FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="Nexire Technologies — back to top">
+          <img class="brand-logo" src="assets/nexire-logo.webp?v=nx4"
+               alt="Nexire Technologies — Innovate, Build, Grow" width="400" height="108" />
+        </a>
+        <p class="footer-about">
+          Affordable website and app development for small businesses, startups
+          and companies. A freelance software company based in Pondicherry, India,
+          working with clients across India.
+        </p>
+        <div class="contact-social">
+          <a href="https://www.instagram.com/puvi.buildz/" target="_blank" rel="noopener"
+             aria-label="Puviarasu on Instagram (@puvi.buildz)">
+            <svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/puviarasu-lenin-47923a38b/" target="_blank" rel="noopener"
+             aria-label="Puviarasu Lenin on LinkedIn">
+            <svg class="icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footer-services-title">
+        <h2 id="footer-services-title">Services</h2>
+        <ul>
+          <li><a href="#services">Landing page websites</a></li>
+          <li><a href="#services">E-commerce websites</a></li>
+          <li><a href="#services">Full stack web applications</a></li>
+          <li><a href="#services">Mobile app development</a></li>
+          <li><a href="#services">CRM software development</a></li>
+          <li><a href="#services">Custom business software</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-company-title">
+        <h2 id="footer-company-title">Company</h2>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About the founder</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Projects</a></li>
+          <li><a href="#industries">Industries I serve</a></li>
+          <li><a href="#why-us">Why choose me</a></li>
+          <li><a href="#process">My process</a></li>
+          <li><a href="#included">What you get</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="mailto:nexiretechnologies@gmail.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>nexiretechnologies@gmail.com</a></li>
+          <li><a href="tel:+918248391050"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg>+91 82483 91050</a></li>
+          <li>
+            <a href="https://wa.me/918248391050?text=Hi%20Nexire%20Technologies%2C%20I%27d%20like%20to%20discuss%20a%20project."
+               target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>Message me on WhatsApp</a>
+          </li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>Pondicherry, Puducherry 605001, India</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      <p>
+        &copy; <span id="footer-year">2026</span> Nexire Technologies. All rights reserved.
+        &middot; <a href="privacy.html">Privacy Policy</a>
+      </p>
+      <p>
+        Website and app development in Pondicherry &middot;
+        <a href="https://mrponline.vercel.app" target="_blank" rel="noopener">MRP Men's Wear</a> &middot;
+        <a href="https://lionwolf-gym.vercel.app/" target="_blank" rel="noopener">Lionwolf Gym</a> &middot;
+        <a href="https://sathya-dental-clinic.vercel.app/" target="_blank" rel="noopener">Sathya Dental Clinic</a> &middot;
+        <a href="https://prime-fitness-club.vercel.app" target="_blank" rel="noopener">Prime Fitness Club</a> &middot;
+        <a href="https://weekend-coffee.vercel.app/index2.html" target="_blank" rel="noopener">Weekend Coffee</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button (always reachable) -->
+  <a class="whatsapp-fab"
+     href="https://wa.me/918248391050?text=Hi%20Nexire%20Technologies%2C%20I%27d%20like%20a%20free%20consultation."
+     target="_blank" rel="noopener" aria-label="Chat on WhatsApp with Nexire Technologies">
+    <svg class="icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+    <span>Chat on WhatsApp</span>
+  </a>
+
+  <!-- All behaviour lives in one small, commented file -->
+  <script src="script.js?v=9" defer></script>
+</body>
+</html>

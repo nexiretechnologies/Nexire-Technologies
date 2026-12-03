@@ -1,0 +1,8 @@
+# robots.txt — Nexire Technologies
+# Lets every search engine crawl the public pages and points them to the sitemap.
+# Docs: https://developers.google.com/search/docs/crawling-indexing/robots/intro
+
+User-agent: *
+Allow: /
+
+Sitemap: https://YOUR-SITE-HERE/sitemap.xml

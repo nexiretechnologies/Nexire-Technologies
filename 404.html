@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  Custom 404 page. Render returns a standard 404 for unknown paths; to show
+  this page instead, add a rewrite rule (source /* -> destination /404.html)
+  under the static site's Redirects/Rewrites settings in the Render dashboard.
+  The page is marked "noindex" so it never shows up in Google.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <meta name="color-scheme" content="light" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Page Not Found | Nexire Technologies</title>
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/assets/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:wght@600;700&amp;display=swap"
+        rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=13" />
+</head>
+
+<body>
+  <!-- Inline icon sprite (defined first so <use> can reference it) -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+
+    </defs>
+  </svg>
+
+  <main class="error-page" id="main">
+    <div class="container error-inner">
+
+      <a class="brand error-brand" href="/" aria-label="Nexire Technologies — go to the home page">
+        <span class="brand-mark" aria-hidden="true">
+          <img class="brand-logo" src="/assets/nexire-logo.webp?v=nx4"
+               alt="Nexire Technologies — Innovate, Build, Grow" width="400" height="108" />
+        </span>
+      </a>
+
+      <p class="error-code" aria-hidden="true">404</p>
+      <h1>This page could not be found</h1>
+      <p class="error-text">
+        The link may be broken or the page may have moved. Head back to the home
+        page, or get in touch and I will point you in the right direction.
+      </p>
+
+      <div class="error-actions">
+        <a class="btn btn-primary" href="/">
+          Back to the home page
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+        </a>
+        <a class="btn btn-ghost" href="/#contact">Contact Nexire Technologies</a>
+      </div>
+
+      <ul class="error-links">
+        <li><a href="/#services">Website &amp; app development services</a></li>
+        <li><a href="/#work">Featured work</a></li>
+        <li><a href="/#faq">Frequently asked questions</a></li>
+      </ul>
+
+    </div>
+  </main>
+</body>
+</html>
