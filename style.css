@@ -2423,3 +2423,6 @@ strong { color: inherit; font-weight: 600; }
   }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* SEO: service-areas line in the footer */
+.footer-areas { font-size: 0.85rem; color: rgba(255, 255, 255, 0.62); max-width: 62ch; }

@@ -50,36 +50,14 @@ Blueprint. Manual setup works the same way:
    for `/assets/*`; they can also be entered by hand in the static site's
    **Headers** settings.
 
-### Optional: use the custom 404 page
+### Custom 404 page
 
-Render returns its own standard 404 for unknown paths. To show `404.html`
-instead, add a rewrite rule in the dashboard under **Redirects/Rewrites**:
+Render automatically serves `404.html` (with a real 404 status) when it is in
+the publish directory. Do **not** add a `/*` rewrite to it: that would return
+status 200 for broken URLs ("soft 404s"), which hurts SEO.
 
-- **Source:** `/*`
-- **Destination:** `/404.html`
-- **Action:** Rewrite
+### SEO and Google
 
-The rule only applies to paths where no file exists, and `404.html` is marked
-`noindex`, so it will not appear in search results.
-
-### Before going live
-
-Replace the `https://YOUR-SITE-HERE` placeholder with the real site origin
-(no trailing slash) in:
-
-- `index.html` — canonical, Open Graph/Twitter, and JSON-LD
-- `privacy.html` — canonical
-- `sitemap.xml` — both `<loc>` values
-- `robots.txt` — the `Sitemap:` line
-
-Then finish the remaining launch placeholders:
-
-- `FORM_ACCESS_KEY` in `script.js` (Web3Forms). Until it is set, the form
-  opens WhatsApp with the enquiry pre-filled.
-- The Google Search Console verification meta tag in `index.html`.
-- `BOOKING_URL` in `script.js` (until set, the "Book a free call" buttons
-  stay hidden).
-- Confirm the opening hours in the ProfessionalService JSON-LD.
-
-No analytics scripts, cookies or tracking are used. Never commit access keys;
-keep them in the code as the documented placeholder only.
+Placeholders are already replaced with `https://nexire-technologies.onrender.com`.
+Read **SEO-GUIDE.md** for the Google Search Console, Bing and Google Business
+Profile steps, and the remaining items (verification code, form key, booking link).
